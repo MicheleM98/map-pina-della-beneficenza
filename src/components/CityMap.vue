@@ -13,8 +13,8 @@ let markers = new Map<number, L.Marker>()
 
 let userMarker: L.CircleMarker | null = null
 
-let cityCenter: L.LatLngExpression = [40.616667, 14.966667]
-let initialZoom = 16
+let cityCenter: L.LatLngExpression = [40.60803621833906, 14.982242282143753]
+let initialZoom = 15
 
 let searchQuery = ref('')
 let selectedCategory = ref('Tutti')

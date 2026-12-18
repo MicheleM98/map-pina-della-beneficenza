@@ -7,7 +7,7 @@ import CityMap from './components/CityMap.vue'
   <div class="page-layout">
     <header class="bg-dark text-white py-3 text-center">
       <div class="container">
-        <h1 class="mb-0">Enti benefici a Battipaglia</h1>
+        <h1 class="mb-0">Map-Pina degli enti benefinici </h1>
       </div>
     </header>
 
@@ -16,7 +16,7 @@ import CityMap from './components/CityMap.vue'
     </main>
 
     <footer class="bg-dark text-white text-center py-3">
-      <p class="mb-0">&copy; 2026 - GDI</p>
+      <p class="mb-0">&copy; 2026 - Generazioni di Idee</p>
     </footer>
   </div>
 </template>
