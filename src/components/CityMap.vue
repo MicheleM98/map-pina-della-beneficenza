@@ -374,12 +374,13 @@ onBeforeUnmount(() => {
             </strong>
 
             <p>
-              
-              Hai bisogno di maggiori informazioni o vuoi segnalare un'associazione?
-              <a href="mailto:gdi.battipaglia@gmail.com">Contattaci via email</a>.
-              Puoi inoltre consultare
-              <a href="https://www.instagram.com/generazioni_di_idee?hvrq=MXR2MW9tbW4xNDVsMA%3D%3D&utm_source=qr" target="_blank">questa risorsa</a>
-              per approfondire le iniziative e i servizi presenti sul territorio.
+              Hai un'associazione o un ente benefico? Entra nella MAP-Pina!<br>
+              L'inserimento è 100% GRATUITO e aperto a tutte le realtà solidali del territorio. Se vuoi comparire sulla mappa e far sapere ai cittadini come darvi una mano tutto l'anno, scrivici a <a href="mailto:gdi.battipaglia@gmail.com">gdi.battipaglia@gmail.com</a> (con oggetto: Inserimento MAP-Pina) inviandoci:<br>
+              * Chi siete: nome della realtà e 3–4 righe su cosa fate e di chi vi occupate.<br>
+              * Dove siete: indirizzo della sede (per inserire il punto sulla mappa) ed eventuali giorni/orari di apertura.<br>
+              * Come aiutarvi concretamente: di cosa avete bisogno (ore di volontariato, beni specifici come cibo o materiali, donazioni economiche con eventuale link/IBAN ufficiale).<br>
+              <br>
+              Se la nostra MAP-Pina ti è piaciuta puoi trovare <a href="https://www.instagram.com/generazioni_di_idee?hvrq=MXR2MW9tbW4xNDVsMA%3D%3D&utm_source=qr" target="_blank">QUI</a> tutte le nostre avventure.
             </p>
 
           </div>
