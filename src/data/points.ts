@@ -36,8 +36,8 @@ export interface PointOfInterest {
 export let points: PointOfInterest[] = [
   {
     id: 1,
-    name: 'Punto 1',
-    description: 'Associazione dove si fanno tante cose belle.',
+    name: 'Generazoni di idee',
+    description: 'Associazione dove si fanno tante cose belle e luogo di nascita della MAP-Pina.',
     category: 'AGGREGAZIONE, COMUNITÀ E ATTIVITÀ RICREATIVE',
     lat: 40.609989759006396,
     lng: 14.982302011564325,

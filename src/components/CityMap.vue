@@ -141,8 +141,11 @@ function createPopup(point: PointOfInterest): HTMLElement {
     container.appendChild(image)
   }
 
-  let title = document.createElement('h5')
+  let title = document.createElement('h4')
   title.textContent = point.name
+
+  let description = document.createElement('h6')
+  description.textContent = point.description
 
   let category = document.createElement('small')
   category.textContent = point.category
@@ -162,7 +165,7 @@ function createPopup(point: PointOfInterest): HTMLElement {
 
   link.append(icon, text)
 
-  container.append(title, category, link)
+  container.append(title, description, category, link)
 
   return container
 }
