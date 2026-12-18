@@ -375,7 +375,13 @@ onBeforeUnmount(() => {
 
             <p>
               Hai un'associazione o un ente benefico? Entra nella MAP-Pina!<br>
-              L'inserimento è 100% GRATUITO e aperto a tutte le realtà solidali del territorio. Se vuoi comparire sulla mappa e far sapere ai cittadini come darvi una mano tutto l'anno, scrivici a <a href="mailto:gdi.battipaglia@gmail.com">gdi.battipaglia@gmail.com</a> (con oggetto: Inserimento MAP-Pina) inviandoci:<br>
+              L'inserimento è 100% GRATUITO e aperto a tutte le realtà solidali del territorio. Se vuoi comparire sulla mappa e far sapere ai cittadini come darvi una mano tutto l'anno, scrivici a <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=gdi.battipaglia@gmail.com&su=Inserimento%20MAP-Pina"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                gdi.battipaglia@gmail.com
+              </a> (con oggetto: Inserimento MAP-Pina) inviandoci:<br>
               * Chi siete: nome della realtà e 3–4 righe su cosa fate e di chi vi occupate.<br>
               * Dove siete: indirizzo della sede (per inserire il punto sulla mappa) ed eventuali giorni/orari di apertura.<br>
               * Come aiutarvi concretamente: di cosa avete bisogno (ore di volontariato, beni specifici come cibo o materiali, donazioni economiche con eventuale link/IBAN ufficiale).<br>
