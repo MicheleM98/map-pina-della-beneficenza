@@ -1,3 +1,4 @@
+
 <script lang="ts" setup>
 import { onMounted, onBeforeUnmount, ref, computed, watch } from 'vue'
 import L from 'leaflet'
@@ -5,30 +6,44 @@ import 'leaflet/dist/leaflet.css'
 
 import { points, type PointOfInterest } from '../data/points'
 
+// Riferimento al contenitore della mappa
 let mapContainer = ref<HTMLDivElement | null>(null)
 
 let map: L.Map | null = null
-
 let markers = new Map<number, L.Marker>()
-
 let userMarker: L.CircleMarker | null = null
 
-let cityCenter: L.LatLngExpression = [40.60803621833906, 14.982242282143753]
+// Configurazione iniziale della mappa
+let cityCenter: L.LatLngExpression = [
+  40.60803621833906,
+  14.982242282143753
+]
+
 let initialZoom = 15
 
+// Stato dell'interfaccia
 let searchQuery = ref('')
 let selectedCategory = ref('Tutti')
 let isSidebarOpen = ref(false)
+let isBannerOpen = ref(true)
 
+// Apertura e chiusura della sidebar
 function toggleSidebar() {
   isSidebarOpen.value = !isSidebarOpen.value
 }
 
+// Apertura e chiusura del banner informativo
+function toggleBanner() {
+  isBannerOpen.value = !isBannerOpen.value
+}
+
+// Categorie disponibili
 let categories = computed(() => [
   'Tutti',
   ...new Set(points.map(point => point.category))
 ])
 
+// Enti filtrati per categoria e ricerca
 let filteredPoints = computed(() => {
   return points.filter(point => {
     let matchesCategory =
@@ -43,6 +58,7 @@ let filteredPoints = computed(() => {
   })
 })
 
+// Creazione delle icone personalizzate dei marker
 function createMarkerIcon(category: string): L.DivIcon {
   let iconClass = 'bi-geo-alt-fill'
 
@@ -105,10 +121,12 @@ function createMarkerIcon(category: string): L.DivIcon {
   })
 }
 
+// URL per raggiungere un ente tramite Google Maps
 function getGoogleMapsUrl(point: PointOfInterest): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`
 }
 
+// Creazione del contenuto dei popup
 function createPopup(point: PointOfInterest): HTMLElement {
   let container = document.createElement('div')
   container.className = 'map-popup'
@@ -149,6 +167,7 @@ function createPopup(point: PointOfInterest): HTMLElement {
   return container
 }
 
+// Creazione dei marker
 function createMarkers() {
   if (!map) return
 
@@ -165,6 +184,7 @@ function createMarkers() {
   updateMarkers()
 }
 
+// Aggiornamento dei marker in base ai filtri
 function updateMarkers() {
   if (!map) return
 
@@ -181,6 +201,7 @@ function updateMarkers() {
   })
 }
 
+// Selezione di un ente dalla sidebar
 function focusPoint(point: PointOfInterest) {
   if (!map) return
 
@@ -199,6 +220,7 @@ function focusPoint(point: PointOfInterest) {
   isSidebarOpen.value = false
 }
 
+// Ripristino della visualizzazione iniziale
 function resetMap() {
   map?.flyTo(
     cityCenter,
@@ -207,6 +229,7 @@ function resetMap() {
   )
 }
 
+// Geolocalizzazione dell'utente
 function locateUser() {
   if (!map) return
 
@@ -217,6 +240,7 @@ function locateUser() {
   })
 }
 
+// Gestione della posizione individuata
 function onLocationFound(event: L.LocationEvent) {
   if (!map) return
 
@@ -235,10 +259,12 @@ function onLocationFound(event: L.LocationEvent) {
   userMarker.bindPopup('Ti trovi qui!').openPopup()
 }
 
+// Gestione degli errori di geolocalizzazione
 function onLocationError() {
   alert('Impossibile recuperare la tua posizione.')
 }
 
+// Aggiornamento automatico dei marker
 watch(
   [selectedCategory, searchQuery],
   () => {
@@ -246,6 +272,7 @@ watch(
   }
 )
 
+// Inizializzazione della mappa
 onMounted(() => {
   if (!mapContainer.value) return
 
@@ -269,6 +296,7 @@ onMounted(() => {
   }, 100)
 })
 
+// Pulizia della mappa
 onBeforeUnmount(() => {
   map?.remove()
   map = null
@@ -279,20 +307,42 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="map-wrapper">
+
+    <!-- Mappa Leaflet -->
     <div
       ref="mapContainer"
       class="city-map"
     ></div>
+
+    <!-- Overlay della sidebar -->
     <div
       v-if="isSidebarOpen"
       class="sidebar-overlay"
       @click="toggleSidebar"
     ></div>
+
+    <!-- Header della mappa -->
     <div class="map-header">
+
       <div class="map-brand">
         <i class="bi bi-geo-alt-fill"></i>
+
         <span>Battipaglia</span>
+
+        <!-- Pulsante informazioni sempre visibile -->
+        <button
+          class="banner-open"
+          @click="toggleBanner"
+          :aria-expanded="isBannerOpen"
+          aria-label="Apri o chiudi le informazioni"
+          title="Mostra o nascondi informazioni"
+        >
+          <i class="bi bi-info-circle-fill"></i>
+          <span>Informazioni</span>
+        </button>
       </div>
+
+      <!-- Pulsante reset -->
       <button
         class="reset-button"
         @click="resetMap"
@@ -301,7 +351,55 @@ onBeforeUnmount(() => {
         <i class="bi bi-arrow-counterclockwise"></i>
         <span>Reset mappa</span>
       </button>
+
     </div>
+
+    <!-- Banner informativo -->
+    <div class="info-banner-wrapper">
+
+      <Transition name="banner">
+        <div
+          v-if="isBannerOpen"
+          class="info-banner"
+        >
+
+          <div class="banner-icon">
+            <i class="bi bi-info-circle-fill"></i>
+          </div>
+
+          <div class="banner-content">
+
+            <strong>
+              Benvenuto nella mappa degli enti benefici!
+            </strong>
+
+            <p>
+              
+              Hai bisogno di maggiori informazioni o vuoi segnalare un'associazione?
+              <a href="mailto:gdi.battipaglia@gmail.com">Contattaci via email</a>.
+              Puoi inoltre consultare
+              <a href="https://www.instagram.com/generazioni_di_idee?hvrq=MXR2MW9tbW4xNDVsMA%3D%3D&utm_source=qr" target="_blank">questa risorsa</a>
+              per approfondire le iniziative e i servizi presenti sul territorio.
+            </p>
+
+          </div>
+
+          <!-- Chiusura del banner -->
+          <button
+            class="banner-close"
+            @click="toggleBanner"
+            aria-label="Chiudi il banner"
+            title="Chiudi messaggio"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+
+        </div>
+      </Transition>
+
+    </div>
+
+    <!-- Pulsante apertura sidebar -->
     <button
       class="sidebar-toggle"
       @click="toggleSidebar"
@@ -313,29 +411,42 @@ onBeforeUnmount(() => {
         :class="isSidebarOpen ? 'bi-x-lg' : 'bi-list'"
       ></i>
     </button>
+
+    <!-- Sidebar -->
     <aside
       class="map-sidebar"
       :class="{ 'is-open': isSidebarOpen }"
     >
+
+      <!-- Intestazione sidebar -->
       <div class="sidebar-header">
+
         <div>
           <span class="sidebar-eyebrow">
             TERRITORIO E SOLIDARIETÀ
           </span>
+
           <h2>Esplora gli enti</h2>
+
           <p>
             Scopri le realtà del territorio di Battipaglia.
           </p>
         </div>
+
       </div>
+
+      <!-- Ricerca -->
       <div class="search-box">
+
         <i class="bi bi-search"></i>
+
         <input
           v-model="searchQuery"
           type="text"
           placeholder="Cerca un ente..."
           aria-label="Cerca un ente"
         />
+
         <button
           v-if="searchQuery"
           @click="searchQuery = ''"
@@ -343,13 +454,19 @@ onBeforeUnmount(() => {
         >
           <i class="bi bi-x-circle-fill"></i>
         </button>
+
       </div>
+
+      <!-- Categorie -->
       <div class="categories">
+
         <div class="categories-heading">
           <h3>Categorie</h3>
           <span>{{ categories.length - 1 }}</span>
         </div>
+
         <div class="category-list">
+
           <button
             v-for="category in categories"
             :key="category"
@@ -361,50 +478,74 @@ onBeforeUnmount(() => {
           >
             {{ category }}
           </button>
+
         </div>
+
       </div>
+
+      <!-- Lista degli enti -->
       <div class="places-section">
+
         <div class="places-heading">
           <h3>Enti presenti</h3>
+
           <span class="places-count">
             {{ filteredPoints.length }}
           </span>
         </div>
+
         <div class="places-list">
+
           <button
             v-for="point in filteredPoints"
             :key="point.id"
             class="place-item"
             @click="focusPoint(point)"
           >
+
             <div class="place-icon">
               <i class="bi bi-geo-alt-fill"></i>
             </div>
+
             <div class="place-info">
               <strong>{{ point.name }}</strong>
               <span>{{ point.category }}</span>
             </div>
+
             <i class="bi bi-chevron-right place-arrow"></i>
+
           </button>
+
+          <!-- Nessun risultato -->
           <div
             v-if="filteredPoints.length === 0"
             class="empty-message"
           >
             <i class="bi bi-search"></i>
+
             <strong>Nessun ente trovato</strong>
+
             <span>
               Prova a modificare la ricerca o il filtro.
             </span>
           </div>
+
         </div>
+
       </div>
+
+      <!-- Footer sidebar -->
       <div class="sidebar-footer">
         <i class="bi bi-info-circle"></i>
+
         <span>
           Seleziona un ente per visualizzarlo sulla mappa.
         </span>
       </div>
+
     </aside>
+
+    <!-- Pulsante geolocalizzazione -->
     <button
       class="location-button"
       @click="locateUser"
@@ -413,5 +554,6 @@ onBeforeUnmount(() => {
     >
       <i class="bi bi-crosshair"></i>
     </button>
+
   </div>
 </template>

@@ -7,7 +7,7 @@ import CityMap from './components/CityMap.vue'
   <div class="page-layout">
     <header class="bg-dark text-white py-3 text-center">
       <div class="container">
-        <h1 class="mb-0">Map-Pina degli enti benefinici </h1>
+        <h1 class="mb-0">Map-Pina degli Enti Benefinici </h1>
       </div>
     </header>
 
