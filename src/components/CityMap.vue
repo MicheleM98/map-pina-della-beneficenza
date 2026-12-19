@@ -19,7 +19,7 @@ let cityCenter: L.LatLngExpression = [
   14.982242282143753
 ]
 
-let initialZoom = 15
+let initialZoom = 16
 
 // Stato dell'interfaccia
 let searchQuery = ref('')
@@ -238,7 +238,7 @@ function locateUser() {
 
   map.locate({
     setView: true,
-    maxZoom: 17,
+    maxZoom: 20,
     enableHighAccuracy: true
   })
 }
@@ -512,7 +512,6 @@ onBeforeUnmount(() => {
             class="place-item"
             @click="focusPoint(point)"
           >
-
             <div class="place-icon">
               <i class="bi bi-geo-alt-fill"></i>
             </div>

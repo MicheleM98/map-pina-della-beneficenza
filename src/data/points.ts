@@ -41,6 +41,66 @@ export let points: PointOfInterest[] = [
     category: 'AGGREGAZIONE, COMUNITÀ E ATTIVITÀ RICREATIVE',
     lat: 40.609989759006396,
     lng: 14.982302011564325,
-    image: '/media/default.png'
+    image: '/media/GDI.jpg'
+  },
+
+  {
+    id: 2,
+    name: 'AMES',
+    description: '',
+    category: 'AGGREGAZIONE, COMUNITÀ E ATTIVITÀ RICREATIVE',
+    lat: 40.61240451871082,
+    lng: 14.989386240552893,
+    image: '/media/Ames.jpeg'
+  },
+  
+  {
+    id: 3,
+    name: 'EMPA',
+    description: '',
+    category: 'AGGREGAZIONE, COMUNITÀ E ATTIVITÀ RICREATIVE',
+    lat: 40.6111618558606,
+    lng: 14.985410911717166,
+    image: '/media/Empa.jpeg'
+  },
+  
+  {
+    id: 4,
+    name: 'FRATRES',
+    description: '',
+    category: 'SALUTE, SOCCORSO E PREVENZIONE',
+    lat: 40.611960198382654,
+    lng: 14.983326698225648,
+    image: '/media/Fratres.jpeg'
+  },
+  
+  {
+    id: 5,
+    name: 'Arci Levante',
+    description: '',
+    category: 'AGGREGAZIONE, COMUNITÀ E ATTIVITÀ RICREATIVE',
+    lat: 40.60717036656473,
+    lng: 14.989284342404675,
+    image: '/media/Levante.jpeg'
+  },
+
+  {
+    id: 6,
+    name: 'Arcobaleno Marco Iagulli',
+    description: '',
+    category: 'ASSISTENZA SOCIALE E INCLUSIONE',
+    lat: 40.60693736718808,
+    lng: 14.982779840552785,
+    image: '/media/Arcobaleno.jpeg'
+  },
+
+  {
+    id: 7,
+    name: 'Nativi Lettori',
+    description: '',
+    category: 'CULTURA, ARTE, MUSICA E SPETTACOLO',
+    lat: 40.60671289430841,
+    lng: 14.983127425209293,
+    image: '/media/NativiLettori.jpeg'
   },
 ]
