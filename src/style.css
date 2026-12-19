@@ -823,7 +823,10 @@ button {
   box-shadow: 0 4px 15px rgba(15, 23, 42, 0.12);
   z-index: 600;
   font-size: 20px;
-  transition: all 0.2s ease;
+  transition:
+    left 0.3s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .sidebar-toggle:hover {
@@ -874,7 +877,7 @@ button {
     transition:
       transform 0.3s ease,
       visibility 0.3s ease;
-    z-index: 400;
+    z-index: 550;
   }
 
   .map-sidebar.is-open {
@@ -888,6 +891,12 @@ button {
 
   .sidebar-toggle {
     display: flex;
+    top: 20px;
+    left: 20px;
+  }
+
+  .sidebar-toggle.is-open {
+    left: min(350px, calc(100vw - 55px));
   }
 
   .map-header {
@@ -979,6 +988,10 @@ button {
     left: 12px;
     width: 42px;
     height: 42px;
+  }
+
+  .sidebar-toggle.is-open {
+    left: min(320px, calc(100vw - 55px));
   }
 
   .map-sidebar {
@@ -1090,6 +1103,10 @@ button {
 
   .map-sidebar {
     max-width: calc(100% - 35px);
+  }
+
+  .sidebar-toggle.is-open {
+    left: min(300px, calc(100vw - 50px));
   }
 
   .info-banner-wrapper {
