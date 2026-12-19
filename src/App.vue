@@ -5,9 +5,9 @@ import CityMap from './components/CityMap.vue'
 
 <template>
   <div class="page-layout">
-    <header class="bg-dark text-white py-3 text-center">
+    <header class="bg-custom-top text-white py-3 text-center">
       <div class="container">
-        <h1 class="mb-0">MAP-Pina degli Enti Benefinici </h1>
+        <h1 class="mb-0">MAP-Pina della Beneficenza</h1>
       </div>
     </header>
 
@@ -15,8 +15,8 @@ import CityMap from './components/CityMap.vue'
       <CityMap />
     </main>
 
-    <footer class="bg-dark text-white text-center py-3">
-      <p class="mb-0">&copy; 2026 - Generazioni di Idee</p>
+    <footer class="bg-custom-bottom text-center py-3">
+      <h4 class="mb-0">&copy; 2026 - Generazioni Di Idee</h4>
     </footer>
   </div>
 </template>

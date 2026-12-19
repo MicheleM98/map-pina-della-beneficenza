@@ -16,7 +16,7 @@ let cityCenter: L.LatLngExpression = [
   14.982242282143753
 ]
 
-let initialZoom = 16
+let initialZoom = 15
 
 let searchQuery = ref('')
 let selectedCategory = ref('Tutti')
