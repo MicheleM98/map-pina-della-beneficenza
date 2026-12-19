@@ -103,4 +103,54 @@ export let points: PointOfInterest[] = [
     lng: 14.983127425209293,
     image: '/media/NativiLettori.jpeg'
   },
+
+  {
+    id: 8,
+    name: 'Batti La Ciotola APS ETS (Ambulatorio Veterinario MelVet)',
+    description: '',
+    category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
+    lat: 40.61193853047033,
+    lng: 14.983783511717153,
+    image: '/media/BattiLaCiotola.jpg'
+  },
+
+  {
+    id: 9,
+    name: 'Batti La Ciotola APS ETS (Casa di Zoe)',
+    description: '',
+    category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
+    lat: 40.60664386023053,
+    lng: 14.990766796373922,
+    image: '/media/BattiLaCiotola.jpg'
+  },
+  
+  {
+    id: 10,
+    name: 'Batti La Ciotola APS ETS (Il riposo di Snoopy)',
+    description: '',
+    category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
+    lat: 40.60343733947716,
+    lng: 15.001715955896536,
+    image: '/media/BattiLaCiotola.jpg'
+  },
+  
+  {
+    id: 11,
+    name: 'Batti La Ciotola APS ETS (Lanzara Mozzarelle)',
+    description: '',
+    category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
+    lat: 40.60870873716334,
+    lng: 14.987046913568568,
+    image: '/media/BattiLaCiotola.jpg'
+  },
+  
+  {
+    id: 12,
+    name: "Batti La Ciotola APS ETS (L'Isola dei Tesori)",
+    description: '',
+    category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
+    lat: 40.600472892400596,
+    lng: 14.980184184732323,
+    image: '/media/BattiLaCiotola.jpg'
+  },
 ]
