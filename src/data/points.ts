@@ -106,7 +106,7 @@ export let points: PointOfInterest[] = [
 
   {
     id: 8,
-    name: 'Batti La Ciotola APS ETS (Ambulatorio Veterinario MelVet)',
+    name: 'Batti La Ciotola APS ETS',
     description: '',
     category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
     lat: 40.61193853047033,
@@ -116,7 +116,7 @@ export let points: PointOfInterest[] = [
 
   {
     id: 9,
-    name: 'Batti La Ciotola APS ETS (Casa di Zoe)',
+    name: 'Batti La Ciotola APS ETS',
     description: '',
     category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
     lat: 40.60664386023053,
@@ -126,7 +126,7 @@ export let points: PointOfInterest[] = [
   
   {
     id: 10,
-    name: 'Batti La Ciotola APS ETS (Il riposo di Snoopy)',
+    name: 'Batti La Ciotola APS ETS',
     description: '',
     category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
     lat: 40.60343733947716,
@@ -136,7 +136,7 @@ export let points: PointOfInterest[] = [
   
   {
     id: 11,
-    name: 'Batti La Ciotola APS ETS (Lanzara Mozzarelle)',
+    name: 'Batti La Ciotola APS ETS',
     description: '',
     category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
     lat: 40.60870873716334,
@@ -146,7 +146,7 @@ export let points: PointOfInterest[] = [
   
   {
     id: 12,
-    name: "Batti La Ciotola APS ETS (L'Isola dei Tesori)",
+    name: "Batti La Ciotola APS ETS",
     description: '',
     category: 'AMBIENTE E TUTELA DEGLI ANIMALI',
     lat: 40.600472892400596,
