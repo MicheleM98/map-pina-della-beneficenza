@@ -153,4 +153,14 @@ export let points: PointOfInterest[] = [
     lng: 14.980184184732323,
     image: '/media/BattiLaCiotola.jpg'
   },
+
+  {
+    id: 13,
+    name: "Scool APS",
+    description: '',
+    category: 'ISTRUZIONE, FORMAZIONE E RICERCA',
+    lat: 40.61706425195501,
+    lng: 14.975964155897326,
+    image: '/media/ScoolAPS.png'
+  },
 ]
